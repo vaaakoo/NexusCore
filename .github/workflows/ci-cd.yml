@@ -43,12 +43,12 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '10.0.x'
-        source-url: https://nuget.pkg.github.com/vaoakoo/index.json
+        source-url: https://nuget.pkg.github.com/vaaakoo/index.json
       env:
         NUGET_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Pack
-      run: dotnet pack src/Nexus.Core.Infrastructure/Nexus.Core.Infrastructure.csproj --configuration Release --output nupkg
+      run: dotnet pack src/Nexus.Core.Infrastructure/Nexus.Core.Infrastructure.csproj --configuration Release --output "$RUNNER_TEMP/nexus-packages"
 
     - name: Publish to GitHub Packages
-      run: dotnet nuget push nupkg/*.nupkg --source "https://nuget.pkg.github.com/vaaakoo/index.json" --api-key ${{ secrets.GITHUB_TOKEN }} --skip-duplicate
+      run: dotnet nuget push "$RUNNER_TEMP"/nexus-packages/*.nupkg --source "https://nuget.pkg.github.com/vaaakoo/index.json" --api-key ${{ secrets.GITHUB_TOKEN }} --skip-duplicate
